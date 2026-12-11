@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aegis Agent — Demo</title>
+<style>
+  :root{--bg:#fff;--fg:#18181b;--dim:#71717a;--line:#e4e4e7;--accent:#5b5bd6;--pass:#0a8f5b;--fail:#c62a2f;--soft:#f7f7f8}
+  *{box-sizing:border-box;margin:0}
+  body{font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+  .topbar{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:12px;z-index:10}
+  .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .brand{font-weight:600;font-size:15px}
+  .pill{margin-left:auto;display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--dim)}
+  .pill b{color:var(--pass);font-weight:600}
+  .slide{display:none;min-height:100vh;padding:110px 64px 70px;max-width:1020px;margin:0 auto}
+  .slide.active{display:block}
+  h1{font-size:40px;line-height:1.2;margin-bottom:14px;letter-spacing:-.01em}
+  h2{font-size:30px;margin-bottom:18px;letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:19px;max-width:640px}
+  .kicker{color:var(--accent);font-weight:650;font-size:13.5px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--soft)}
+  .card h3{font-size:16.5px;margin-bottom:6px}
+  .card p{color:var(--dim);font-size:14.5px}
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:30px}
+  .node{flex:1;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+  .node h3{font-size:15.5px;margin-bottom:4px}
+  .node p{color:var(--dim);font-size:13.5px}
+  .arrow{display:flex;align-items:center;padding:0 10px;color:var(--accent);font-size:22px;font-weight:700}
+  .enclave{border-color:var(--accent);background:#f4f4ff}
+  .code{margin-top:28px;background:#16181d;color:#e6e6e6;border-radius:14px;padding:20px 24px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace}
+  .code .k{color:#8ab4ff}
+  .code .bad{color:#ff8f8f}
+  .code .good{color:#7fd8a6}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .stat .n{font-size:28px;font-weight:650}
+  .stat .t{color:var(--dim);font-size:12.5px}
+  table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);text-align:left;padding:9px 14px;background:#fafafa;border-bottom:1px solid var(--line)}
+  td{padding:9px 14px;border-bottom:1px solid var(--line);font-size:14px}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+  .badge.pass{background:var(--pass)}.badge.fail{background:var(--fail)}
+  .foot{position:fixed;bottom:0;left:0;right:0;padding:14px 28px;border-top:1px solid var(--line);background:#fff;color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;z-index:10}
+  .dots{position:fixed;bottom:52px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:10}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .dot.on{background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">A</div><div class="brand">Aegis Agent</div>
+  <span class="pill">● <b>testnet</b> · Terminal 3 Agent Micro Grant</span>
+</div>
+
+<section class="slide active" id="s0">
+  <div class="kicker">The problem</div>
+  <h1>AI agents need tenant data.<br> Tenants need it to stay sealed.</h1>
+  <p class="sub">Tenant screening today means handing KYC documents — income,
+  identity, history — to whoever runs the screening. Once an agent sees
+  plaintext, it can leak it, retain it, or be prompt-injected into exposing it.</p>
+  <div class="cards">
+    <div class="card"><h3>Aegis flips the model</h3><p>Tenant records are sealed inside a T3N enclave. The AI agent never receives data — it receives answers.</p></div>
+    <div class="card"><h3>Yes/no, nothing else</h3><p>The agent asks the contract screening questions and gets one boolean per rule. The income number behind <b>affordability&nbsp;=&nbsp;false</b> never leaves the enclave.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s1">
+  <div class="kicker">How it works</div>
+  <h2>Three parties, one enclave</h2>
+  <div class="flow">
+    <div class="node"><h3>Tenant</h3><p>Stores KYC record once via <span class="mono">store</span>. Data is sealed in the enclave and readable only by the contract.</p></div>
+    <div class="arrow">→</div>
+    <div class="node enclave"><h3>aegis-screen (TEE)</h3><p>Rust/WASM contract (<span class="mono">contract_id 1268</span>). Evaluates tenant rules × landlord lease terms. Returns booleans only.</p></div>
+    <div class="arrow">→</div>
+    <div class="node"><h3>Agent</h3><p>Own <span class="mono">did:t3n</span> identity, delegated exactly one operation: <span class="mono">screen</span>. Gets yes/no answers.</p></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Landlord-side policy</h3><p>Lease terms travel with the question: rent, lease end, income ratio. The contract checks affordability, ID validity through the whole lease, KYC freshness.</p></div>
+    <div class="card"><h3>Platform-enforced least privilege</h3><p>A delegated agent calling <span class="mono">store</span> is refused <b>HTTP 403 at the platform layer</b> — the contract never even runs.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="kicker">Real traffic on testnet</div>
+  <h2>A fleet of screening agents, one sealed tenant</h2>
+  <p class="sub">Three landlord-side agents with their own DIDs screen the same
+  tenant under different policies. A tenant who cannot afford the rent gets a
+  computed <b>false</b> — not an error, and never the income figure.</p>
+  <div class="code">
+<span class="k">METRO</span> · rent ¥155,000/mo → <span class="bad">"affordability": false</span>  <span style="color:#8b8f98">// computed refusal, no error</span><br>
+<span class="k">HARBORVIEW</span> · rent ¥95,000/mo → <span class="good">"affordability": true, "kyc_recent": true …</span><br>
+<span class="k">SUNNYVALE</span> · rent ¥75,000/mo → <span class="good">"account_open_min_months": true …</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">11</div><div class="t">Screening decisions</div></div>
+    <div class="stat"><div class="n">4</div><div class="t">Unique agent DIDs</div></div>
+    <div class="stat"><div class="n">8</div><div class="t">Approved</div></div>
+    <div class="stat"><div class="n">3</div><div class="t">Computed refusals</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="kicker">Audit</div>
+  <h2>Every call is on the record</h2>
+  <p class="sub">The T3N activity log is append-only and hash-linked. Who acted,
+  for whom, which operation, the outcome, and custom labels — without any
+  sensitive payload.</p>
+  <table>
+    <thead><tr><th>Agent (DID)</th><th>Operation</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Harborview Realty <div class="mono dim">did:t3n:7d4f…48af</div></td><td class="mono">screen</td><td><span class="badge pass">PASS</span> <span class="dim">7 rules asked</span></td></tr>
+      <tr><td>Metro Lettings <div class="mono dim">did:t3n:093e…f044</div></td><td class="mono">screen</td><td><span class="badge fail">REJECTED</span> <span class="dim">4 rules asked</span></td></tr>
+      <tr><td>Sunnyvale Homes <div class="mono dim">did:t3n:0b5f…449c</div></td><td class="mono">screen</td><td><span class="badge pass">PASS</span> <span class="dim">5 rules asked</span></td></tr>
+    </tbody>
+  </table>
+  <div class="cards">
+    <div class="card"><h3>Leakage guards, tested</h3><p>15 unit tests include assertions that answers never contain plaintext values — names, income figures, emails.</p></div>
+    <div class="card"><h3>Live dashboard</h3><p>Usage analytics are generated straight from the activity log — the same data evaluators can verify on-chain.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="kicker">Road to adoption</div>
+  <h2>Built for a real screening workload</h2>
+  <p class="sub">Aegis is developed as the screening layer for a real-estate
+  SaaS platform's rental workflow: landlord posts lease terms, applicants get
+  consented, minimal, auditable screening. The enclave means compliance teams
+  can finally let agents near KYC data.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">1268</div><div class="t">contract_id on testnet</div></div>
+    <div class="stat"><div class="n">4</div><div class="t">agent DIDs delegated</div></div>
+    <div class="stat"><div class="n">15/15</div><div class="t">contract unit tests</div></div>
+    <div class="stat"><div class="n">403</div><div class="t">delegated write refused</div></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Source</h3><p class="mono">github.com/li-jin-quan/aegis-agent</p></div>
+    <div class="card"><h3>Next</h3><p>Multi-tenant pilot on the production screening flow; per-landlord dashboards; consent revocation.</p></div>
+  </div>
+</section>
+
+<div class="dots"><div class="dot on" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div><div class="dot" id="d4"></div></div>
+<div class="foot"><span>Aegis Agent · privacy-preserving tenant screening</span><span>Contract, tests and lifecycle scripts: github.com/li-jin-quan/aegis-agent</span></div>
+<script>
+  let cur = 0;
+  const N = 5;
+  function show(i){
+    cur = i;
+    document.querySelectorAll('.slide').forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    document.querySelectorAll('.dot').forEach((d,idx)=>d.classList.toggle('on', idx===i));
+  }
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight'||e.key===' ') show(Math.min(cur+1,N-1));
+    if(e.key==='ArrowLeft') show(Math.max(cur-1,0));
+  });
+  window.__go = show;
+</script>
+</body>
+</html>
