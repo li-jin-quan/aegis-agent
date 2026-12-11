@@ -1,0 +1,10 @@
+node_modules/
+.env
+*.wasm
+target/
+target*/
+*.bak
+agent-vault-starter/
+docs_*.md
+skill_raw.md
+.claude/
