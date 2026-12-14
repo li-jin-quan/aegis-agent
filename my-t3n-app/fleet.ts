@@ -127,6 +127,28 @@ const SCENARIOS = [
     rules: { min_age: 18, employed: true, account_open_min_months: 6 },
     lease: { monthly_rent_cents: 75000, lease_end_on: "2027-06-30" },
   },
+  // December campaign: wider policy mix so the dashboard shows
+  // approvals AND computed refusals across every agent.
+  {
+    agent: "HARBORVIEW",
+    rules: { min_age: 21, residency_in: ["GB", "IE"], kyc_verified: true, employed: true },
+    lease: { monthly_rent_cents: 128000, lease_end_on: "2028-01-31", kyc_max_age_days: 800 },
+  },
+  {
+    agent: "METRO",
+    rules: { employed: true },
+    lease: { monthly_rent_cents: 132000, lease_end_on: "2028-02-29" },
+  },
+  {
+    agent: "SUNNYVALE",
+    rules: { min_age: 18, employed: true, account_open_min_months: 3 },
+    lease: { monthly_rent_cents: 68000, lease_end_on: "2027-12-31" },
+  },
+  {
+    agent: "METRO",
+    rules: { employed: true, id_not_expired: true, kyc_verified: true },
+    lease: { monthly_rent_cents: 72000, lease_end_on: "2027-08-31" },
+  },
 ];
 
 async function runOne(agentEnvKey: string, scenario: (typeof SCENARIOS)[number]) {

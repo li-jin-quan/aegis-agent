@@ -29,10 +29,10 @@
 <header><div class="logo">A</div><h1>Aegis Agent — Usage Dashboard</h1></header>
 <div class="sub">Privacy-preserving tenant screening on Terminal 3 &nbsp;<span class="pill">● testnet</span></div>
 <div class="cards">
-  <div class="card"><div class="n">11</div><div class="t">Screening decisions</div></div>
+  <div class="card"><div class="n">19</div><div class="t">Screening decisions</div></div>
   <div class="card"><div class="n">4</div><div class="t">Unique agent DIDs</div></div>
-  <div class="card"><div class="n">8</div><div class="t">Approved</div></div>
-  <div class="card"><div class="n">3</div><div class="t">Computed refusals</div></div>
+  <div class="card"><div class="n">14</div><div class="t">Approved</div></div>
+  <div class="card"><div class="n">5</div><div class="t">Computed refusals</div></div>
 </div>
 <table>
   <thead><tr><th>Time</th><th>Agent (DID)</th><th>Operation</th><th>Outcome</th></tr></thead>
@@ -103,9 +103,57 @@
     <td>screen</td>
     <td><span class="badge pass">PASS</span><div class="dim">7 rules asked</div></td>
   </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:30 UTC</td>
+    <td>Harborview Realty<div class="mono dim">did:t3n:7d4f…48af</div></td>
+    <td>screen</td>
+    <td><span class="badge pass">PASS</span><div class="dim">7 rules asked</div></td>
+  </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:32 UTC</td>
+    <td>Metro Lettings<div class="mono dim">did:t3n:093e…f044</div></td>
+    <td>screen</td>
+    <td><span class="badge fail">REJECTED</span><div class="dim">4 rules asked</div></td>
+  </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:32 UTC</td>
+    <td>Sunnyvale Homes<div class="mono dim">did:t3n:0b5f…449c</div></td>
+    <td>screen</td>
+    <td><span class="badge pass">PASS</span><div class="dim">5 rules asked</div></td>
+  </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:32 UTC</td>
+    <td>Harborview Realty<div class="mono dim">did:t3n:7d4f…48af</div></td>
+    <td>screen</td>
+    <td><span class="badge pass">PASS</span><div class="dim">7 rules asked</div></td>
+  </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:33 UTC</td>
+    <td>Metro Lettings<div class="mono dim">did:t3n:093e…f044</div></td>
+    <td>screen</td>
+    <td><span class="badge fail">REJECTED</span><div class="dim">3 rules asked</div></td>
+  </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:34 UTC</td>
+    <td>Sunnyvale Homes<div class="mono dim">did:t3n:0b5f…449c</div></td>
+    <td>screen</td>
+    <td><span class="badge pass">PASS</span><div class="dim">5 rules asked</div></td>
+  </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:35 UTC</td>
+    <td>Metro Lettings<div class="mono dim">did:t3n:093e…f044</div></td>
+    <td>screen</td>
+    <td><span class="badge pass">PASS</span><div class="dim">5 rules asked</div></td>
+  </tr>
+<tr>
+    <td class="mono">2026-12-14 06:59:36 UTC</td>
+    <td>Aegis Demo Agent<div class="mono dim">did:t3n:dd80…2316</div></td>
+    <td>screen</td>
+    <td><span class="badge pass">PASS</span><div class="dim">7 rules asked</div></td>
+  </tr>
   </tbody>
 </table>
-<footer>4 invocations failed during setup (insufficient agent credits) and are excluded from the counts. &nbsp;·&nbsp; Data pulled live from the T3N activity log. Agents see only yes/no answers — tenant
+<footer>5 invocations failed during setup (insufficient agent credits) and are excluded from the counts. &nbsp;·&nbsp; Data pulled live from the T3N activity log. Agents see only yes/no answers — tenant
   income, identity and KYC details never leave the enclave. Refusals are computed
   booleans, not errors. &nbsp;·&nbsp; <a href="https://github.com/li-jin-quan/aegis-agent">source</a>
 </footer>
