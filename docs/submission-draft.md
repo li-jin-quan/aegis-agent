@@ -32,8 +32,8 @@ Today that data is handed to whoever runs the agent. Aegis flips the model:
 ## Traction so far (testnet, real traffic)
 - 4 unique agent DIDs provisioned through an organisation (Harborview Realty,
   Metro Lettings, Sunnyvale Homes, Aegis Demo Agent), each funded separately.
-- 11 real screening decisions across 3 landlord policies: 8 approved,
-  3 computed refusals. Usage dashboard generated live from the activity log
+- 19 real screening decisions across 3 landlord policies: 14 approved,
+  5 computed refusals. Usage dashboard generated live from the activity log
   (see dashboard.html / demo video).
 - Developed as the screening layer for a production real-estate SaaS rental
   workflow (landlord posts lease terms → consented, minimal, auditable
@@ -41,7 +41,7 @@ Today that data is handed to whoever runs the agent. Aegis flips the model:
 
 ## Links
 - Repo: https://github.com/li-jin-quan/aegis-agent
-- Demo video: (raw link of docs/demo-video.mp4, fill after push)
+- Demo video: https://raw.githubusercontent.com/li-jin-quan/aegis-agent/main/docs/demo-video.mp4
 
 ## Judging mapping (honest)
 - Traction (80%): credits consumed across our 4 unique DIDs during the
